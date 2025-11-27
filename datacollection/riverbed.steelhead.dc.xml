@@ -1,18 +1,4 @@
-<?xml version="1.0"?>
-<datacollection-group xmlns="https://xmlns.opennms.org/xsd/config/datacollection" name="Riverbed">
-
-    <!-- Riverbed Steelhead MIB Instances -->
-    <resourceType name="rbshCpuIndivIndex" label="Riverbed Steelhead CPU" resourceLabel="CPU ${rbshCpuIndivId}">
-        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
-        <storageStrategy class="org.opennms.netmgt.collection.support.IndexStorageStrategy"/>
-    </resourceType>
-
-    <resourceType name="rbshBwPort" label="Riverbed Per-Port Bandwidth" resourceLabel="Port ${rbshBwPortNumber}">
-        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
-        <storageStrategy class="org.opennms.netmgt.collection.support.IndexStorageStrategy"/>
-    </resourceType>
-
-    <!-- Riverbed Steelhead MIBs -->
+<datacollection-group xmlns="https://xmlns.opennms.org/xsd/config/datacollection" name="Riverbed Steelhead">
     <group name="riverbed-steelhead-scalars" ifType="ignore">
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.1.1" instance="0" alias="rbshSystemModel" type="string"/>
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.1.2" instance="0" alias="rbshSystemSN" type="string"/>
@@ -41,7 +27,6 @@
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.5.4.2" instance="0" alias="rbshDsMissTotal" type="Counter64"/>
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.5.4.3" instance="0" alias="rbshDsCostPerSeg" type="Gauge32"/>
     </group>
-
     <group name="riverbed-steelhead-cpu-stats" ifType="all">
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.5.1.5.1.2" instance="rbshCpuIndivIndex" alias="rbshCpuIndivId"
                 type="string"/>
@@ -52,7 +37,6 @@
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.5.1.5.1.5" instance="rbshCpuIndivIndex" alias="rbshCpuIndivUser"
                 type="Counter32"/>
     </group>
-
     <group name="riverbed-steelhead-port-bandwidth" ifType="all">
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.5.3.2.1.1.1" instance="rbshBwPort" alias="rbshBwPortNumber" type="string"/>
         <mibObj oid=".1.3.6.1.4.1.17163.1.1.5.3.2.1.1.2" instance="rbshBwPort" alias="rbshBwPortInLan"
@@ -68,12 +52,9 @@
     <systemDef name="Riverbed Steelhead WAN Accelerators">
         <sysoid>.1.3.6.1.4.1.17163.1.1</sysoid>
         <collect>
-            <includeGroup>mib2-X-interfaces</includeGroup>
-            <includeGroup>mib2-X-interfaces-pkts</includeGroup>
             <includeGroup>riverbed-steelhead-scalars</includeGroup>
             <includeGroup>riverbed-steelhead-cpu-stats</includeGroup>
             <includeGroup>riverbed-steelhead-port-bandwidth</includeGroup>
         </collect>
     </systemDef>
-
 </datacollection-group>
